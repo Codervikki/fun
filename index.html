@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherWise - Student Life Companion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Weather effects -->
+    <div class="weather-effect rain" id="rain-effect"></div>
+    <div class="weather-effect snow" id="snow-effect"></div>
+    <div class="weather-effect clouds" id="clouds-effect"></div>
+    <div class="weather-effect sunny" id="sunny-effect"></div>
+    
+    <div class="container">
+        <button class="unit-toggle" id="unit-toggle">°C / °F</button>
+        <button class="favorite-btn" id="favorite-btn"><i class="fas fa-heart"></i></button>
+        
+        <div class="search-container">
+            <input type="text" id="city-input" placeholder="Enter city name" spellcheck="false" autocomplete="off">
+            <button id="search-btn"><i class="fas fa-search"></i></button>
+            <div class="suggestions" id="suggestions"></div>
+        </div>
+        
+        <div class="loading" id="loading">
+            <div class="loading-spinner"></div>
+            <p>Loading weather data...</p>
+        </div>
+        
+        <div class="weather-data" id="weather-data">
+            <h2 class="city-name" id="city-name">New York</h2>
+            <p class="date-time" id="date-time">Monday, 10:30 AM</p>
+            
+            <div class="weather-description">
+                <i class="fas fa-cloud-sun weather-icon" id="weather-icon"></i>
+                <p id="weather-description">Partly Cloudy</p>
+            </div>
+            
+            <h1 class="temperature" id="temperature">22<span>°C</span></h1>
+            
+            <div class="details">
+                <div class="detail-card">
+                    <i class="fas fa-tint detail-icon"></i>
+                    <div class="detail-info">
+                        <p class="humidity" id="humidity">50%</p>
+                        <p>Humidity</p>
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <i class="fas fa-wind detail-icon"></i>
+                    <div class="detail-info">
+                        <p class="wind" id="wind">15 km/h</p>
+                        <p>Wind Speed</p>
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <i class="fas fa-temperature-high detail-icon"></i>
+                    <div class="detail-info">
+                        <p id="feels-like">24°C</p>
+                        <p>Feels Like</p>
+                    </div>
+                </div>
+                
+                <div class="detail-card">
+                    <i class="fas fa-compress detail-icon"></i>
+                    <div class="detail-info">
+                        <p id="pressure">1015 hPa</p>
+                        <p>Pressure</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ai-recommendation" id="ai-recommendation">
+                <i class="fas fa-robot ai-icon"></i>
+                <span id="ai-text">Perfect weather for outdoor activities!</span>
+            </div>
+        </div>
+        
+        <div class="forecast">
+            <h3 class="forecast-title">5-Day Forecast</h3>
+            <div class="forecast-cards" id="forecast-cards">
+                <!-- Forecast will be populated by JavaScript -->
+            </div>
+        </div>
+        
+        <!-- New Features Section -->
+        <div class="features-tabs">
+            <div class="feature-tab active" data-tab="food">Food Suggestions</div>
+            <div class="feature-tab" data-tab="student">Student Life</div>
+            <div class="feature-tab" data-tab="lifecycle">Study Progress</div>
+        </div>
+        
+        <div class="feature-content active" id="food-content">
+            <div class="food-suggestion">
+                <i class="fas fa-utensils food-icon"></i>
+                <div class="food-info">
+                    <p class="food-title" id="food-title">Weather-appropriate food suggestions</p>
+                    <p class="food-description" id="food-description">Based on current weather conditions</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="feature-content" id="student-content">
+            <div class="student-tip">
+                <i class="fas fa-graduation-cap tip-icon"></i>
+                <div class="tip-info">
+                    <p class="tip-title" id="student-tip-title">Student Life Tip</p>
+                    <p class="tip-description" id="student-tip-description">Personalized advice for your college life</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="feature-content" id="lifecycle-content">
+            <h3>Study Progress Tracker</h3>
+            <div class="lifecycle-checkbox">
+                <input type="checkbox" id="task1">
+                <label class="lifecycle-label" for="task1">Complete assignments</label>
+            </div>
+            <div class="lifecycle-checkbox">
+                <input type="checkbox" id="task2">
+                <label class="lifecycle-label" for="task2">Study for exams</label>
+            </div>
+            <div class="lifecycle-checkbox">
+                <input type="checkbox" id="task3">
+                <label class="lifecycle-label" for="task3">Group project work</label>
+            </div>
+            <div class="lifecycle-checkbox">
+                <input type="checkbox" id="task4">
+                <label class="lifecycle-label" for="task4">Research paper</label>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar" style="width: 0%"></div>
+            </div>
+            <p class="progress-text" id="progress-text">0% Complete</p>
+        </div>
+        
+        <div class="error-message" id="error-message">
+            <i class="fas fa-exclamation-circle"></i>
+            <p>City not found. Please try again.</p>
+        </div>
+    </div>
+    <!-- Floating Chatbot -->
+<div class="chatbot-widget">
+  <button id="chatbot-toggle" class="chatbot-toggle">
+    <i class="fas fa-comments"></i>
+  </button>
+
+  <div class="chatbot-popup" id="chatbot-popup">
+    <h3><i class="fas fa-robot"></i> WeatherWise Chatbot</h3>
+    <div class="chat-window" id="chat-window"></div>
+
+    <div class="chat-controls">
+      <input type="text" id="chat-input" placeholder="Ask me anything..." />
+      <button id="chat-send"><i class="fas fa-paper-plane"></i></button>
+      <button id="voice-btn"><i class="fas fa-microphone"></i></button>
+    </div>
+  </div>
+</div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
